@@ -309,6 +309,8 @@ export default function OrderList({ orders, loading, onRefresh }) {
       )
     : 0;
 
+  const showOrderBadge = false; // set to true to show #{order.id} again
+  
   return (
     <div className="card board-card">
       <div className="board-header">
@@ -375,7 +377,7 @@ export default function OrderList({ orders, loading, onRefresh }) {
           <table className="orders-table">
             <thead>
               <tr>
-                <th>Order & Customer</th>
+                <th>Customer</th>
                 <th>Target Date</th>
                 <th>Payment</th>
                 <th>Balance Due</th>
@@ -388,7 +390,7 @@ export default function OrderList({ orders, loading, onRefresh }) {
                 <tr key={order.id}>
                   <td>
                     <div className="customer-cell">
-                      <span className="order-id">#{order.id}</span>
+                      {showOrderBadge && (<span className="order-id">#{order.id}</span>)}
                       <div>
                         <strong>{order.customer_name}</strong>
                         {order.chat_handle && (
@@ -472,7 +474,7 @@ export default function OrderList({ orders, loading, onRefresh }) {
               <>
                 <div className="modal-header">
                   <div>
-                    <span className="order-id">Order #{selectedOrder.id}</span>
+                    {showOrderBadge && (<span className="order-id">Order #{selectedOrder.id}</span>)}
                     <h3>{selectedOrder.customer_name}</h3>
                     <p className="muted-text">
                       {selectedOrder.chat_handle || 'No handle'} ·{' '}
