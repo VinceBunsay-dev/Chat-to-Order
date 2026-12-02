@@ -1,5 +1,6 @@
 const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api';
+  import.meta.env.VITE_API_BASE_URL || 'https://chat-to-order-0jlv.onrender.com/api';
+  
 
 async function parseJsonResponse(res, fallbackMessage) {
   const data = await res.json().catch(() => ({}));
