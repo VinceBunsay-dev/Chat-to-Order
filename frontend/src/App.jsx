@@ -18,6 +18,7 @@ export default function App() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [darkMode, setDarkMode] = useState(getInitialDarkMode);
+  const [activeTab, setActiveTab] = useState('dashboard');
 
   useEffect(() => {
     document.documentElement.setAttribute(
@@ -42,6 +43,11 @@ export default function App() {
   useEffect(() => {
     loadOrders();
   }, []);
+
+  async function handleOrderCreated() {
+    await loadOrders();
+    setActiveTab('ledger');
+  }
 
   return (
     <div className="app-shell">
@@ -78,20 +84,67 @@ export default function App() {
           </div>
         )}
 
-        <SummaryCards orders={orders} />
+        <nav className="view-tabs" aria-label="Workspace views">
+          <button
+            type="button"
+            className={activeTab === 'dashboard' ? 'tab-btn is-active' : 'tab-btn'}
+            onClick={() => setActiveTab('dashboard')}
+          >
+            Dashboard
+          </button>
+          <button
+            type="button"
+            className={activeTab === 'ledger' ? 'tab-btn is-active' : 'tab-btn'}
+            onClick={() => setActiveTab('ledger')}
+          >
+            Fulfillment & Ledger Board
+          </button>
+          <button
+            type="button"
+            className={activeTab === 'new-order' ? 'tab-btn is-active' : 'tab-btn'}
+            onClick={() => setActiveTab('new-order')}
+          >
+            New Chat Order
+          </button>
+        </nav>
 
-        <div className="workspace-grid">
-          <aside>
-            <OrderForm onOrderCreated={loadOrders} />
-          </aside>
-          <section>
+        {activeTab === 'dashboard' && (
+          <section className="dashboard-view">
+            <SummaryCards orders={orders} />
+            <div className="dashboard-actions">
+              <button
+                type="button"
+                className="btn-primary"
+                onClick={() => setActiveTab('new-order')}
+              >
+                + New Chat Order
+              </button>
+              <button
+                type="button"
+                className="btn-secondary"
+                onClick={() => setActiveTab('ledger')}
+              >
+                Open Fulfillment & Ledger Board
+              </button>
+            </div>
+          </section>
+        )}
+
+        {activeTab === 'new-order' && (
+          <section className="view-panel single-view">
+            <OrderForm onOrderCreated={handleOrderCreated} />
+          </section>
+        )}
+
+        {activeTab === 'ledger' && (
+          <section className="view-panel single-view">
             <OrderList
               orders={orders}
               loading={loading}
               onRefresh={loadOrders}
             />
           </section>
-        </div>
+        )}
       </main>
     </div>
   );
