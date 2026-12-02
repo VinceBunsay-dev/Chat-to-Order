@@ -309,7 +309,7 @@ export default function OrderList({ orders, loading, onRefresh }) {
       )
     : 0;
 
-  const showOrderBadge = false; // set to true to show #{order.id} again
+  const showOrderBadge = true; // set to true to show #{order.id} again
   
   return (
     <div className="card board-card">
